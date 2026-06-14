@@ -1,0 +1,19 @@
+name = "stock-tracker-api"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# KV namespace for caching quotes/candles and rate limiting
+# Create with: npx wrangler kv namespace create STOCK_CACHE
+# Then paste the returned id below
+[[kv_namespaces]]
+binding = "STOCK_CACHE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets (set with `npx wrangler secret put NAME`, do not put real values here):
+# FINNHUB_API_KEY      - your Finnhub API key
+# ANTHROPIC_API_KEY    - for AI trend commentary (optional)
+
+[vars]
+# Comma-separated list of allowed origins for CORS.
+# Add your GitHub Pages URL and localhost for dev.
+ALLOWED_ORIGINS = "http://localhost:3000,http://localhost:5173,https://ashusrav821.github.io"
